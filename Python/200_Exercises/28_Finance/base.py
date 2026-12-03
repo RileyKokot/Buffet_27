@@ -1,11 +1,17 @@
 #Run "pip install yfinance" in a terminal
 
 import yfinance as yf
+tickers = ["RBLX", "AAPL", "AMD", "NVDA", "FUN", "L", "CMG", "COMP", "AMZN", "BAC"]
 
-stock = yf.Ticker("GOOGL")
-current_price = stock.history(period="1d")["Close"].iloc[-1]
-info = stock.info
+for i in range(0,9):
+    stock = yf.Ticker(tickers[i])
+    current_price = stock.history(period="1d")["Close"].iloc[-1]
+    info = stock.info
 
-print(info["longName"])
-print(info["website"])
-print("GOOGL Current Price:", current_price)
+
+    print(info["longName"])
+    print(info["website"])
+    print((tickers[i]) + "Current Price: ", current_price)
+sdec = input("What stock do u wanna look up: ")
+stok = yf.Ticker(sdec)
+print(stok.info["longName"], stok.info["website"])
